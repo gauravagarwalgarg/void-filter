@@ -1,0 +1,46 @@
+#!/bin/bash
+# void-filter post-checkout hook
+# Warns if lockfiles changed between old and new HEAD (deps may need reinstall).
+set -euo pipefail
+
+HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(dirname "$HOOK_DIR")"
+CONFIG="$ROOT_DIR/config/hooks.json"
+
+PREV_HEAD="$1"
+NEW_HEAD="$2"
+BRANCH_CHECKOUT="$3"
+
+# Only run on branch checkouts (not file checkouts)
+if [[ "$BRANCH_CHECKOUT" != "1" ]]; then
+  exit 0
+fi
+
+# Check if enabled
+ENABLED=$(python3 -c "import json; print(json.load(open('$CONFIG'))['post_checkout']['enabled'])" 2>/dev/null || echo "false")
+if [[ "$ENABLED" != "True" && "$ENABLED" != "true" ]]; then
+  exit 0
+fi
+
+# Get lockfile list from config
+LOCKFILES=$(python3 -c "import json; print('\n'.join(json.load(open('$CONFIG'))['post_checkout']['lockfiles']))" 2>/dev/null)
+
+# Check if any lockfiles changed
+CHANGED=()
+while IFS= read -r lockfile; do
+  if git diff --name-only "$PREV_HEAD" "$NEW_HEAD" -- "$lockfile" 2>/dev/null | grep -q .; then
+    CHANGED+=("$lockfile")
+  fi
+done <<< "$LOCKFILES"
+
+if [[ ${#CHANGED[@]} -gt 0 ]]; then
+  echo ""
+  echo "⚠ Dependencies may have changed:"
+  for f in "${CHANGED[@]}"; do
+    echo "  → $f"
+  done
+  echo "  Run your package manager's install command to sync."
+  echo ""
+fi
+
+exit 0

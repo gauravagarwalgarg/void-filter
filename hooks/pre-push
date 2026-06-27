@@ -1,0 +1,57 @@
+#!/bin/bash
+# void-filter pre-push hook
+# Runs tests, blocks push to protected branches, checks for WIP commits.
+set -euo pipefail
+
+HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(dirname "$HOOK_DIR")"
+CONFIG="$ROOT_DIR/config/hooks.json"
+
+# Check if enabled
+ENABLED=$(python3 -c "import json; print(json.load(open('$CONFIG'))['pre_push']['enabled'])" 2>/dev/null || echo "false")
+if [[ "$ENABLED" != "True" && "$ENABLED" != "true" ]]; then
+  exit 0
+fi
+
+REMOTE="$1"
+BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null || echo "")
+
+# ─── Block direct push to protected branches ──────────────────────────────────
+
+PROTECTED=$(python3 -c "import json; print('\n'.join(json.load(open('$CONFIG'))['pre_push']['protected_branches']))" 2>/dev/null)
+
+while IFS= read -r pattern; do
+  regex="^${pattern//\*/.*}$"
+  if echo "$BRANCH" | grep -qP "$regex"; then
+    echo "✗ pre-push: direct push to protected branch '$BRANCH' is blocked"
+    echo "  Use a feature branch and create a merge/pull request."
+    exit 1
+  fi
+done <<< "$PROTECTED"
+
+# ─── Check for WIP commits ────────────────────────────────────────────────────
+
+BLOCK_WIP=$(python3 -c "import json; print(json.load(open('$CONFIG'))['pre_push']['block_wip_commits'])" 2>/dev/null || echo "false")
+if [[ "$BLOCK_WIP" == "True" || "$BLOCK_WIP" == "true" ]]; then
+  WIP_COMMITS=$(git log @{upstream}..HEAD --oneline 2>/dev/null | grep -iP '^\w+ (wip|fixup!|squash!)' || true)
+  if [[ -n "$WIP_COMMITS" ]]; then
+    echo "✗ pre-push: WIP/fixup/squash commits found:"
+    echo "$WIP_COMMITS" | sed 's/^/  /'
+    echo "  Squash or amend before pushing."
+    exit 1
+  fi
+fi
+
+# ─── Run test suite ───────────────────────────────────────────────────────────
+
+TEST_CMD=$(python3 -c "import json; print(json.load(open('$CONFIG'))['pre_push']['test_command'])" 2>/dev/null || echo "")
+if [[ -n "$TEST_CMD" ]]; then
+  echo "── pre-push: running tests ──"
+  if ! eval "$TEST_CMD"; then
+    echo "✗ pre-push: tests failed — push aborted"
+    exit 1
+  fi
+  echo "✓ pre-push: tests passed"
+fi
+
+exit 0

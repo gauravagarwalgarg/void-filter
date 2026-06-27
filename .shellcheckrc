@@ -1,0 +1,13 @@
+# ShellCheck configuration for void-filter repos
+# Applied to all .sh files and shell scripts
+
+# Allow sourcing from relative paths
+source-path=SCRIPTDIR
+
+# Disable specific checks that conflict with Yocto/BitBake patterns
+disable=SC1091  # "Not following sourced file" (BitBake variables not resolvable)
+disable=SC2034  # "Appears unused" (BitBake exports)
+disable=SC2154  # "Referenced but not assigned" (BitBake variables)
+
+# Default shell dialect
+shell=bash

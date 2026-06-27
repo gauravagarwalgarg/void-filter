@@ -1,0 +1,16 @@
+# .gitignore
+
+# Byte-compiled / optimized Python files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore auto generated files
+*.csv
+*.xlsx
+*.png
+*.html
+
+# Ignore astyle install folder
+astyle/

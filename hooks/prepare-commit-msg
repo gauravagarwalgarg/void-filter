@@ -1,0 +1,48 @@
+#!/bin/bash
+# void-filter prepare-commit-msg hook
+# Prepends ticket number from branch name to commit message.
+set -euo pipefail
+
+HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(dirname "$HOOK_DIR")"
+CONFIG="$ROOT_DIR/config/hooks.json"
+
+COMMIT_MSG_FILE="$1"
+COMMIT_SOURCE="${2:-}"
+
+# Skip for merge, squash, or amend commits
+if [[ "$COMMIT_SOURCE" == "merge" || "$COMMIT_SOURCE" == "squash" || "$COMMIT_SOURCE" == "commit" ]]; then
+  exit 0
+fi
+
+# Check if enabled
+ENABLED=$(python3 -c "import json; print(json.load(open('$CONFIG'))['prepare_commit_msg']['enabled'])" 2>/dev/null || echo "false")
+if [[ "$ENABLED" != "True" && "$ENABLED" != "true" ]]; then
+  exit 0
+fi
+
+# Get config
+REGEX=$(python3 -c "import json; print(json.load(open('$CONFIG'))['prepare_commit_msg']['branch_prefix_regex'])" 2>/dev/null)
+PREFIX_FMT=$(python3 -c "import json; print(json.load(open('$CONFIG'))['prepare_commit_msg']['prefix_format'])" 2>/dev/null)
+
+# Get current branch
+BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null || echo "")
+if [[ -z "$BRANCH" ]]; then
+  exit 0
+fi
+
+# Extract ticket from branch name
+TICKET=$(echo "$BRANCH" | grep -oP "$REGEX" | grep -oP '[A-Z]+-[0-9]+' || true)
+if [[ -z "$TICKET" ]]; then
+  exit 0
+fi
+
+# Check if ticket already in message
+CURRENT_MSG=$(cat "$COMMIT_MSG_FILE")
+if echo "$CURRENT_MSG" | grep -qF "$TICKET"; then
+  exit 0
+fi
+
+# Prepend ticket prefix
+PREFIX="${PREFIX_FMT//\{ticket\}/$TICKET}"
+echo "${PREFIX}${CURRENT_MSG}" > "$COMMIT_MSG_FILE"

@@ -1,0 +1,61 @@
+#!/bin/bash
+# void-filter commit-msg hook
+# Validates commit message against Conventional Commits format.
+set -euo pipefail
+
+HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(dirname "$HOOK_DIR")"
+CONFIG="$ROOT_DIR/config/hooks.json"
+
+COMMIT_MSG_FILE="$1"
+
+# Check if enabled
+ENABLED=$(python3 -c "import json; print(json.load(open('$CONFIG'))['commit_msg']['enabled'])" 2>/dev/null || echo "false")
+if [[ "$ENABLED" != "True" && "$ENABLED" != "true" ]]; then
+  exit 0
+fi
+
+# Read config
+MAX_SUBJECT=$(python3 -c "import json; print(json.load(open('$CONFIG'))['commit_msg']['max_subject_length'])" 2>/dev/null || echo "72")
+MAX_BODY=$(python3 -c "import json; print(json.load(open('$CONFIG'))['commit_msg']['max_body_line_length'])" 2>/dev/null || echo "100")
+ALLOWED_TYPES=$(python3 -c "import json; print('|'.join(json.load(open('$CONFIG'))['commit_msg']['allowed_types']))" 2>/dev/null || echo "feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert")
+
+# Read commit message (skip comments)
+MSG=$(grep -v '^#' "$COMMIT_MSG_FILE" | head -1)
+BODY=$(grep -v '^#' "$COMMIT_MSG_FILE" | tail -n +3)
+
+if [[ -z "$MSG" ]]; then
+  echo "✗ commit-msg: empty commit message"
+  exit 1
+fi
+
+# Validate conventional commit format: type(scope): description
+PATTERN="^($ALLOWED_TYPES)(\(.+\))?!?: .+"
+if ! echo "$MSG" | grep -qP "$PATTERN"; then
+  echo "✗ commit-msg: does not match Conventional Commits format"
+  echo "  Expected: type(scope): description"
+  echo "  Types: $ALLOWED_TYPES"
+  echo "  Got: $MSG"
+  exit 1
+fi
+
+# Check subject length
+SUBJECT_LEN=${#MSG}
+if [[ $SUBJECT_LEN -gt $MAX_SUBJECT ]]; then
+  echo "✗ commit-msg: subject too long ($SUBJECT_LEN > $MAX_SUBJECT chars)"
+  exit 1
+fi
+
+# Check body line lengths
+if [[ -n "$BODY" ]]; then
+  LINE_NUM=3
+  while IFS= read -r line; do
+    if [[ ${#line} -gt $MAX_BODY ]]; then
+      echo "✗ commit-msg: body line $LINE_NUM exceeds $MAX_BODY chars (${#line})"
+      exit 1
+    fi
+    LINE_NUM=$((LINE_NUM + 1))
+  done <<< "$BODY"
+fi
+
+exit 0

@@ -1,0 +1,83 @@
+Checks: >
+  clang-diagnostic-*,clang-analyzer-*,abseil-*,
+  altera-*,
+  android-*,
+  boost-*,
+  bugprone-*,
+  cert-*,
+  concurrency-*,
+  cppcoreguidelines-*,
+  -cppcoreguidelines-pro-type-vararg,
+  -cppcoreguidelines-pro-type-reinterpret-cast,
+  darwin-*,
+  fuchsia-*,
+  -fuchsia-default-arguments-calls,
+  -fuchsia-default-arguments-declarations,
+  google-*,
+  google-readability-*,
+  hicpp-*,
+  -hicpp-vararg,
+  llvm-*,
+  -llvm-header-guard,
+  llvmlibc-*,
+  misc-*,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  mpi-*,
+  objc-*,
+  openmp-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -readability-convert-member-functions-to-static,
+  zircon-*,
+
+WarningsAsErrors: '*'
+
+HeaderFilterRegex: 'applications/'
+
+FormatStyle: file
+
+CheckOptions:
+  - key: readability-identifier-naming.NamespaceCase
+    value: UpperCamelCase
+  - key: readability-identifier-naming.ClassCase
+    value: UpperCamelCase
+  - key: readability-identifier-naming.StructCase
+    value: UpperCamelCase
+  - key: readability-identifier-naming.TemplateParameterCase
+    value: CamelCase
+  - key: readability-identifier-naming.FunctionCase
+    value: CamelCase
+  - key: readability-identifier-naming.VariableCase
+    value: lowerCamelCase
+  - key: readability-identifier-naming.ClassMemberCase
+    value: lowerCamelCase_
+  - key: readability-identifier-naming.ClassMemberSuffix
+    value: _
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: _
+  - key: readability-identifier-naming.ProtectedMemberSuffix
+    value: _
+  - key: readability-identifier-naming.EnumConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.EnumConstantPrefix
+    value: k
+  - key: readability-identifier-naming.GlobalConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.GlobalConstantPrefix
+    value: k
+  - key: readability-identifier-naming.MemberConstantPrefix
+    value: k
+  - key: readability-identifier-naming.MemberConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.StaticConstantCase
+    value: UPPER_CASE
+  - key: readability-identifier-naming.StaticConstantPrefix
+    value: k
+  - key: readability-implicit-bool-conversion.AllowIntegerConditions
+    value: 1
+  - key: readability-implicit-bool-conversion.AllowPointerConditions
+    value: 1
+  - key: readability-function-cognitive-complexity.IgnoreMacros
+    value: 1

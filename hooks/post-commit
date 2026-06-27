@@ -1,0 +1,23 @@
+#!/bin/bash
+# void-filter post-commit hook
+# Prints commit summary. Optionally sends webhook notification.
+set -euo pipefail
+
+HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(dirname "$HOOK_DIR")"
+CONFIG="$ROOT_DIR/config/hooks.json"
+
+# Print commit summary
+HASH=$(git rev-parse --short HEAD)
+AUTHOR=$(git log -1 --format='%an')
+MSG=$(git log -1 --format='%s')
+echo "✓ Committed: $HASH ($AUTHOR) $MSG"
+
+# Optional webhook notification
+WEBHOOK_URL="${VOID_FILTER_WEBHOOK_URL:-}"
+if [[ -n "$WEBHOOK_URL" ]]; then
+  PAYLOAD=$(printf '{"hash":"%s","author":"%s","message":"%s"}' "$HASH" "$AUTHOR" "$MSG")
+  curl -s -X POST -H "Content-Type: application/json" -d "$PAYLOAD" "$WEBHOOK_URL" >/dev/null 2>&1 || true
+fi
+
+exit 0

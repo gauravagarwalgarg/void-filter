@@ -1,0 +1,40 @@
+#!/bin/bash
+# void-filter post-merge hook
+# Checks if lockfiles changed during merge; optionally auto-installs deps.
+set -euo pipefail
+
+HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(dirname "$HOOK_DIR")"
+CONFIG="$ROOT_DIR/config/hooks.json"
+
+# Check if enabled
+ENABLED=$(python3 -c "import json; print(json.load(open('$CONFIG'))['post_merge']['enabled'])" 2>/dev/null || echo "false")
+if [[ "$ENABLED" != "True" && "$ENABLED" != "true" ]]; then
+  exit 0
+fi
+
+AUTO_INSTALL=$(python3 -c "import json; print(json.load(open('$CONFIG'))['post_merge']['auto_install'])" 2>/dev/null || echo "false")
+LOCKFILES=$(python3 -c "import json; print('\n'.join(json.load(open('$CONFIG'))['post_checkout']['lockfiles']))" 2>/dev/null)
+
+# Check changed lockfiles (ORIG_HEAD -> HEAD)
+CHANGED_FILES=$(git diff --name-only ORIG_HEAD HEAD 2>/dev/null || echo "")
+
+while IFS= read -r lockfile; do
+  if echo "$CHANGED_FILES" | grep -qF "$lockfile"; then
+    echo "⚠ $lockfile changed during merge"
+
+    if [[ "$AUTO_INSTALL" == "True" || "$AUTO_INSTALL" == "true" ]]; then
+      case "$lockfile" in
+        package-lock.json|yarn.lock) echo "  → Running: npm install"; npm install --quiet ;;
+        go.sum)                      echo "  → Running: go mod download"; go mod download ;;
+        Cargo.lock)                  echo "  → Running: cargo fetch"; cargo fetch ;;
+        requirements.txt)            echo "  → Running: pip install -r requirements.txt"; pip install -r requirements.txt -q ;;
+        poetry.lock)                 echo "  → Running: poetry install"; poetry install --quiet ;;
+      esac
+    else
+      echo "  Run your package manager's install command to sync."
+    fi
+  fi
+done <<< "$LOCKFILES"
+
+exit 0

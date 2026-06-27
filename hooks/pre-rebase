@@ -1,0 +1,36 @@
+#!/bin/bash
+# void-filter pre-rebase hook
+# Blocks rebase of protected branches (main, master, release/*).
+set -euo pipefail
+
+HOOK_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(dirname "$HOOK_DIR")"
+CONFIG="$ROOT_DIR/config/hooks.json"
+
+# Check if enabled
+ENABLED=$(python3 -c "import json; print(json.load(open('$CONFIG'))['pre_rebase']['enabled'])" 2>/dev/null || echo "false")
+if [[ "$ENABLED" != "True" && "$ENABLED" != "true" ]]; then
+  exit 0
+fi
+
+# Get current branch
+BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null || echo "")
+if [[ -z "$BRANCH" ]]; then
+  exit 0
+fi
+
+# Get protected patterns from config
+PROTECTED=$(python3 -c "import json; print('\n'.join(json.load(open('$CONFIG'))['pre_rebase']['protected_branches']))" 2>/dev/null)
+
+# Check if current branch matches any protected pattern
+while IFS= read -r pattern; do
+  # Convert glob to regex (simple: replace * with .*)
+  regex="^${pattern//\*/.*}$"
+  if echo "$BRANCH" | grep -qP "$regex"; then
+    echo "✗ pre-rebase: cannot rebase protected branch '$BRANCH'"
+    echo "  Protected patterns: $(echo "$PROTECTED" | tr '\n' ' ')"
+    exit 1
+  fi
+done <<< "$PROTECTED"
+
+exit 0

@@ -1,0 +1,84 @@
+# EditorConfig — Unified editor settings for void-filter repos
+# https://editorconfig.org
+# Copy this file to any project root for consistent formatting across IDEs.
+
+root = true
+
+# Default for all files
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# C/C++ (matches .clang-format.yml IndentWidth)
+[*.{c,cpp,h,hpp,cc,cxx,hxx}]
+indent_size = 3
+max_line_length = 120
+
+# Python (matches ruff.toml)
+[*.py]
+indent_size = 4
+max_line_length = 132
+
+# Go (tabs per gofmt convention)
+[*.go]
+indent_style = tab
+indent_size = 4
+
+# Shell scripts
+[*.{sh,bash}]
+indent_size = 4
+
+# Protobuf
+[*.proto]
+indent_style = space
+indent_size = 2
+
+# BitBake recipes
+[*.{bb,bbappend,bbclass,inc,conf}]
+indent_size = 4
+
+# YAML / CI configs
+[*.{yml,yaml}]
+indent_size = 2
+
+# JSON
+[*.json]
+indent_size = 2
+
+# XML / XSD
+[*.{xml,xsd,xsl,html}]
+indent_size = 2
+
+# JavaScript / TypeScript
+[*.{js,ts,jsx,tsx}]
+indent_size = 2
+max_line_length = 120
+
+# CMake
+[CMakeLists.txt]
+indent_size = 2
+
+[*.cmake]
+indent_size = 2
+
+# Markdown (allow trailing spaces for line breaks)
+[*.md]
+trim_trailing_whitespace = false
+
+# Makefiles (must use tabs)
+[Makefile]
+indent_style = tab
+indent_size = 8
+
+[*.mk]
+indent_style = tab
+indent_size = 8
+
+# Device tree
+[*.{dts,dtsi}]
+indent_style = tab
+indent_size = 8

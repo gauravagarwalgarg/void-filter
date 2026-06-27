@@ -1,0 +1,42 @@
+{
+  "_comment": "License header templates. Customize for your organization.",
+  "enabled": true,
+  "mode": "spdx",
+  "copyright_holder": "YOUR_ORGANIZATION",
+  "copyright_year": "auto",
+  "spdx_identifier": "Apache-2.0",
+
+  "c_style": {
+    "extensions": [".c", ".cpp", ".h", ".hpp", ".cc", ".cxx", ".hxx", ".cs", ".java", ".js", ".ts", ".tsx", ".jsx", ".go"],
+    "header": [
+      "// Copyright {year} {holder}. All Rights Reserved.",
+      "// SPDX-License-Identifier: {license}"
+    ]
+  },
+
+  "hash_style": {
+    "extensions": [".py", ".sh", ".bash", ".yml", ".yaml", ".toml", ".cfg", ".conf", ".bb", ".bbappend", ".bbclass", ".inc", ".rb", ".pl"],
+    "header": [
+      "# Copyright {year} {holder}. All Rights Reserved.",
+      "# SPDX-License-Identifier: {license}"
+    ]
+  },
+
+  "xml_style": {
+    "extensions": [".xml", ".xsd", ".xsl", ".html", ".htm", ".svg"],
+    "header": [
+      "<!-- Copyright {year} {holder}. All Rights Reserved. -->",
+      "<!-- SPDX-License-Identifier: {license} -->"
+    ]
+  },
+
+  "excluded_paths": [
+    "node_modules/", ".git/", "build/", "dist/", "__pycache__/",
+    "*.min.js", "*.min.css", "vendor/", "third_party/", "*.pb.go", "*.generated.*"
+  ],
+
+  "excluded_files": [
+    "LICENSE", "LICENSE.md", "NOTICE", "package-lock.json",
+    "yarn.lock", "Cargo.lock", "go.sum", "*.json", "*.lock", "*.md"
+  ]
+}

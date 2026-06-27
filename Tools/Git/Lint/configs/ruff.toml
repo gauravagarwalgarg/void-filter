@@ -1,0 +1,27 @@
+# Ruff configuration replaces flake8 + isort + pyupgrade + bandit
+# Used by the void-filter pre-commit lint hook
+
+line-length = 132
+target-version = "py39"
+
+[lint]
+# E = pycodestyle errors, W = warnings, F = pyflakes
+# I = isort, S = bandit (security), B = flake8-bugbear, UP = pyupgrade
+select = ["E", "W", "F", "I", "S", "B", "UP"]
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "E402",   # module level import not at top
+    "S101",   # assert used (common in tests)
+    "S314",   # xml.etree parse (trusted internal XML files)
+    "S318",   # xml.dom minidom (trusted internal XML files)
+    "S603",   # subprocess call (embedded projects need this)
+    "S607",   # partial path to executable
+]
+
+[lint.per-file-ignores]
+"test/**" = ["S101", "S106"]
+"*test*.py" = ["S101", "S106"]
+
+[format]
+quote-style = "double"
+indent-style = "space"

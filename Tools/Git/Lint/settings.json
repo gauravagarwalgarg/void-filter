@@ -1,0 +1,94 @@
+{
+    "cpp": {
+        "formatter": "clang-format",
+        "fallback_formatter": null,
+        "static_analysis": ["cppcheck"],
+        "include_patterns": [".+\\.c$", ".+\\.cpp$", ".+\\.h$", ".+\\.hpp$", ".+\\.cc$", ".+\\.cxx$", ".+\\.hh$", ".+\\.hxx$"],
+        "exclude_patterns": ["build/", "third_party/", "vendor/"],
+        "cppcheck_args": ["--enable=warning,performance,portability,style", "--error-exitcode=1", "--suppress=missingInclude", "--suppress=unusedFunction", "--language=c++", "--std=c++17", "--quiet"],
+        "clang_format_style": "file"
+    },
+    "go": {
+        "formatter": "goimports",
+        "fallback_formatter": "gofmt",
+        "linter": "golangci-lint",
+        "include_patterns": [".+\\.go$"],
+        "exclude_patterns": ["vendor/", ".+\\.pb\\.go$"],
+        "golangci_lint_args": ["run", "--fast"]
+    },
+    "python": {
+        "linter": "ruff",
+        "fallback_linter": "flake8",
+        "formatter": "ruff",
+        "include_patterns": [".+\\.py$", ".+\\.pyw$"],
+        "exclude_patterns": [".venv/", "__pycache__/", "Tools/Git/"],
+        "ruff_args": ["check", "--quiet"],
+        "ruff_format_args": ["format", "--check", "--quiet"],
+        "flake8_args": ["--max-line-length=132", "--ignore=E402,W503"]
+    },
+    "javascript": {
+        "formatter": "prettier",
+        "linter": "eslint",
+        "include_patterns": [".+\\.js$", ".+\\.ts$", ".+\\.jsx$", ".+\\.tsx$"],
+        "exclude_patterns": ["node_modules/", "dist/", "build/"],
+        "prettier_args": ["--write", "--log-level=warn"],
+        "eslint_args": ["--quiet"]
+    },
+    "shell": {
+        "formatter": "shfmt",
+        "linter": "shellcheck",
+        "include_patterns": [".+\\.sh$", ".+\\.bash$"],
+        "exclude_patterns": [],
+        "shellcheck_args": ["--severity=warning", "--shell=bash", "--format=gcc"],
+        "shfmt_args": ["-w", "-i", "2"]
+    },
+    "yaml": {
+        "linter": "yamllint",
+        "include_patterns": [".+\\.ya?ml$"],
+        "exclude_patterns": [".venv/", "node_modules/"],
+        "yamllint_args": ["-c", "configs/yamllint.yml", "--format", "parsable"]
+    },
+    "json": {
+        "validator": "python_json",
+        "include_patterns": [".+\\.json$"],
+        "exclude_patterns": ["node_modules/", "package-lock.json"]
+    },
+    "xml": {
+        "validator": "python_xml",
+        "include_patterns": [".+\\.xml$"],
+        "exclude_patterns": []
+    },
+    "protobuf": {
+        "formatter": "buf",
+        "linter": "buf",
+        "include_patterns": [".+\\.proto$"],
+        "exclude_patterns": ["vendor/"],
+        "buf_format_args": ["format", "-w"],
+        "buf_lint_args": ["lint"]
+    },
+    "bitbake": {
+        "include_patterns": [".+\\.bb$", ".+\\.bbappend$", ".+\\.bbclass$", ".+\\.inc$", ".+\\.conf$"],
+        "exclude_patterns": ["build/", "tmp/", "sstate-cache/", "downloads/"],
+        "checks": {
+            "syntax": true,
+            "trailing_whitespace": true,
+            "tabs": true,
+            "line_length": 200,
+            "license_var": true,
+            "src_uri_integrity": true,
+            "deprecated_vars": ["RDEPENDS_${PN}", "FILES_${PN}", "PACKAGES_${PN}"]
+        },
+        "oelint_args": ["--suppress", "oelint.var.suggestedvar.CVE_PRODUCT", "--suppress", "oelint.var.suggestedvar.BBCLASSEXTEND"]
+    },
+    "secrets": {
+        "enabled": true,
+        "patterns": [
+            "(?i)(password|passwd|pwd)\\s*[=:]\\s*['\"][^'\"]+['\"]",
+            "(?i)(api[_-]?key|apikey)\\s*[=:]\\s*['\"][^'\"]+['\"]",
+            "(?i)(secret|token)\\s*[=:]\\s*['\"][^'\"]+['\"]",
+            "-----BEGIN (RSA |EC |DSA )?PRIVATE KEY-----",
+            "AKIA[0-9A-Z]{16}"
+        ],
+        "exclude_patterns": ["\\.secrets\\.baseline$", "\\.example$", "\\.template$"]
+    }
+}

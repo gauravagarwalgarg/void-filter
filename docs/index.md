@@ -122,7 +122,7 @@ bash shell/install-shell.sh
 Configure your AI backend:
 
 ```bash
-# Option 1: Local (private, free) — requires ollama installed
+# Option 1: Local (private, free) requires ollama installed
 export VOID_FILTER_AI_BACKEND="ollama"
 export VOID_FILTER_AI_MODEL="codellama"
 

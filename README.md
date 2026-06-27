@@ -2,7 +2,7 @@
 
 > Enterprise-grade Git hooks framework for polyglot codebases. Language-agnostic, org-configurable, zero lock-in.
 
-Drop into any repo. Enforces code quality, formatting, commit conventions, license headers, and secrets detection — automatically on every commit.
+Drop into any repo. Enforces code quality, formatting, commit conventions, license headers, and secrets detection automatically on every commit.
 
 ## Supported Languages
 
@@ -11,11 +11,11 @@ Drop into any repo. Enforces code quality, formatting, commit conventions, licen
 | C/C++ | clang-format | clang-tidy | cppcheck |
 | Python | ruff format | ruff check | bandit (via ruff) |
 | Go | gofmt / goimports | golangci-lint | go vet |
-| JavaScript/TS | prettier | eslint | — |
-| Shell | shfmt | shellcheck | — |
-| YAML | — | yamllint | — |
-| Protobuf | buf format | buf lint | — |
-| BitBake/Yocto | — | oelint-adv | — |
+| JavaScript/TS | prettier | eslint | |
+| Shell | shfmt | shellcheck | |
+| YAML | | yamllint | |
+| Protobuf | buf format | buf lint | |
+| BitBake/Yocto | | oelint-adv | |
 
 ## Git Hook Stages
 

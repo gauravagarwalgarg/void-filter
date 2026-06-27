@@ -7,7 +7,7 @@ Shell (shellcheck), YAML (yamllint), JSON/XML (syntax validation),
 and secrets detection.
 
 All configuration lives in settings.json alongside this file.
-Repos using void-filter just set git core.hooksPath — no local config needed.
+Repos using void-filter just set git core.hooksPath no local config needed.
 """
 
 import json

@@ -1,5 +1,5 @@
 #!/bin/bash
-# setup.sh — Install all development tools and configure git hooks for void-filter
+# setup.sh Install all development tools and configure git hooks for void-filter
 #
 # Usage:
 #   sudo ./setup.sh /absolute/path/to/project
@@ -373,6 +373,53 @@ if [[ -n "$REAL_USER" && "$REAL_USER" != "root" ]]; then
     echo "  [WARN] Shell enhancements skipped (run manually: bash $SCRIPT_DIR/shell/install-shell.sh)"
 else
   echo "  [SKIP] Shell enhancements (run as non-root: bash $SCRIPT_DIR/shell/install-shell.sh)"
+fi
+
+# ─── Editor Setup: Vim + VSCode ────────────────────────────────────────────────
+
+echo ""
+echo "--- Editor Setup (Vim + VSCode) ---"
+
+REAL_USER="${SUDO_USER:-$USER}"
+REAL_HOME=$(eval echo "~$REAL_USER")
+
+# Vim: clone dotvim config if not present
+DOTVIM_DIR="$REAL_HOME/.vim"
+if [[ ! -f "$DOTVIM_DIR/vimrc" ]]; then
+    echo -n "  [INSTALL] dotvim (gauravagarwalgarg/dotvim)..."
+    install_apt vim vim
+    su - "$REAL_USER" -c "
+      git clone --depth 1 https://github.com/gauravagarwalgarg/dotvim.git '$DOTVIM_DIR' 2>/dev/null && \
+      ln -sf '$DOTVIM_DIR/vimrc' '$REAL_HOME/.vimrc' 2>/dev/null
+    " && echo " done" || echo " FAILED"
+    # Install vim-plug plugins
+    su - "$REAL_USER" -c "vim -es -u '$REAL_HOME/.vimrc' -i NONE -c 'PlugInstall' -c 'qa' 2>/dev/null" || true
+else
+    echo "  [OK] dotvim already at $DOTVIM_DIR"
+fi
+
+# VSCode: install extensions if 'code' is available
+if has_cmd code; then
+    echo "  [OK] VSCode detected installing workspace extensions..."
+    EXTENSIONS=(
+        "ms-vscode-remote.remote-wsl"
+        "ms-vscode-remote.remote-containers"
+        "ms-vscode-remote.remote-ssh"
+        "eamodio.gitlens"
+        "ms-vscode.cpptools"
+        "ms-python.python"
+        "golang.go"
+        "rust-lang.rust-analyzer"
+        "redhat.vscode-yaml"
+        "vscodevim.vim"
+    )
+    for ext in "${EXTENSIONS[@]}"; do
+        su - "$REAL_USER" -c "code --install-extension '$ext' --force 2>/dev/null" && \
+            echo "    ✓ $ext" || echo "    ✗ $ext (skipped)"
+    done
+else
+    echo "  [SKIP] VSCode not found (install separately, then re-run)"
+    echo "         Extensions listed in .vscode/extensions.json"
 fi
 
 echo ""

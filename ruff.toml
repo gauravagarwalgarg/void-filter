@@ -1,4 +1,4 @@
-# ruff.toml — Unified Python linter + formatter for void-filter repos
+# ruff.toml Unified Python linter + formatter for void-filter repos
 # Replaces: pylint, pycodestyle, pydocstyle, flake8, black, isort
 # Docs: https://docs.astral.sh/ruff/
 

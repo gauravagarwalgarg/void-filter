@@ -31,13 +31,13 @@ class CopyrightUtil:
                 last_year = int(years_found[-1])
 
                 if current_year - last_year == 1:
-                    # Consecutive year — extend range
+                    # Consecutive year extend range
                     if "-" in copyright_str and str(last_year) in copyright_str:
                         copyright_str = copyright_str.replace(str(last_year), str(current_year))
                     else:
                         copyright_str = copyright_str.replace(str(last_year), str(last_year) + "-" + str(current_year))
                 elif current_year - last_year > 1:
-                    # Non-consecutive — add comma
+                    # Non-consecutive add comma
                     copyright_str = copyright_str.replace(str(last_year), str(last_year) + ", " + str(current_year))
 
             return CopyrightUtil.fix_spacing(copyright_str, expected_length)

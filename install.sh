@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-# void-filter installer — configures git hooks for any repo
+# void-filter installer configures git hooks for any repo
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT="${1:-.}"
 

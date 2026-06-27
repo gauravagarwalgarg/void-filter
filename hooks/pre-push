@@ -48,7 +48,7 @@ TEST_CMD=$(python3 -c "import json; print(json.load(open('$CONFIG'))['pre_push']
 if [[ -n "$TEST_CMD" ]]; then
   echo "── pre-push: running tests ──"
   if ! eval "$TEST_CMD"; then
-    echo "✗ pre-push: tests failed — push aborted"
+    echo "✗ pre-push: tests failed push aborted"
     exit 1
   fi
   echo "✓ pre-push: tests passed"

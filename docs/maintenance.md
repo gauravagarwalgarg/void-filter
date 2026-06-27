@@ -46,7 +46,7 @@ Edit `ruff.toml`. Changes apply immediately on next commit.
 
 ### Go
 
-Go formatting is handled by `gofmt`/`goimports` — no configuration needed.
+Go formatting is handled by `gofmt`/`goimports` no configuration needed.
 
 ## Troubleshooting
 
@@ -55,7 +55,7 @@ Go formatting is handled by `gofmt`/`goimports` — no configuration needed.
 | Hook not running | Check: `git config core.hooksPath` should point to void-filter/hooks |
 | "clang-format not found" | Re-run `sudo ./setup.sh /path/to/project` |
 | "ruff not found" | `pip install ruff` (may need `--break-system-packages` on Ubuntu 23+) |
-| Hook too slow | Check `config/hooks.json` — disable checks you don't need |
+| Hook too slow | Check `config/hooks.json` disable checks you don't need |
 | Skip hooks once | `git commit --no-verify` |
 
 ## Architecture

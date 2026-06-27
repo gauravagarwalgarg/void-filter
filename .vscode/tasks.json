@@ -1,0 +1,138 @@
+{
+  // void-filter: Build/test tasks for all supported languages
+  "version": "2.0.0",
+  "tasks": [
+    // ─── C/C++ ───────────────────────────────────────────────────────────────
+    {
+      "label": "C/C++: Build active file",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-o",
+        "${workspaceFolder}/build/bin/${fileBasenameNoExtension}",
+        "${file}"
+      ],
+      "group": "build",
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "C/C++: Build current file",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-g",
+        "-Wall",
+        "-o",
+        "/tmp/${fileBasenameNoExtension}",
+        "${file}"
+      ],
+      "group": "build",
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "C/C++: CMake Build",
+      "type": "shell",
+      "command": "cmake --build build -j$(nproc)",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    // ─── Python ──────────────────────────────────────────────────────────────
+    {
+      "label": "Python: Run current file",
+      "type": "shell",
+      "command": "python3 ${file}",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Python: Ruff lint",
+      "type": "shell",
+      "command": "ruff check .",
+      "group": "test",
+      "problemMatcher": []
+    },
+    // ─── Go ──────────────────────────────────────────────────────────────────
+    {
+      "label": "Go: Build",
+      "type": "shell",
+      "command": "go build ./...",
+      "group": "build",
+      "problemMatcher": [
+        "$go"
+      ]
+    },
+    {
+      "label": "Go: Test",
+      "type": "shell",
+      "command": "go test ./... -v -count=1",
+      "group": "test",
+      "problemMatcher": [
+        "$go"
+      ]
+    },
+    {
+      "label": "Go: Run current package",
+      "type": "shell",
+      "command": "go run ${fileDirname}",
+      "group": "test",
+      "problemMatcher": [
+        "$go"
+      ]
+    },
+    {
+      "label": "Go: Lint (golangci-lint)",
+      "type": "shell",
+      "command": "golangci-lint run ./...",
+      "group": "test",
+      "problemMatcher": []
+    },
+    // ─── Rust ────────────────────────────────────────────────────────────────
+    {
+      "label": "Rust: Build",
+      "type": "shell",
+      "command": "cargo build",
+      "group": "build",
+      "problemMatcher": [
+        "$rustc"
+      ]
+    },
+    {
+      "label": "Rust: Test",
+      "type": "shell",
+      "command": "cargo test",
+      "group": "test",
+      "problemMatcher": [
+        "$rustc"
+      ]
+    },
+    // ─── void-filter hooks ───────────────────────────────────────────────────
+    {
+      "label": "void-filter: Run pre-commit",
+      "type": "shell",
+      "command": "bash ${workspaceFolder}/hooks/pre-commit",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "void-filter: Lint all",
+      "type": "shell",
+      "command": "python3 ${workspaceFolder}/Tools/Git/Lint/lint_hook.py --all",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

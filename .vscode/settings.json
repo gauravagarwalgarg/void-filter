@@ -1,0 +1,34 @@
+{
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.rulers": [
+    125
+  ],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "[cpp]": {
+    "editor.tabSize": 2
+  },
+  "[c]": {
+    "editor.tabSize": 2
+  },
+  "[python]": {
+    "editor.tabSize": 4
+  },
+  "[go]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": false
+  },
+  "[java]": {
+    "editor.tabSize": 2
+  },
+  "[shellscript]": {
+    "editor.tabSize": 2
+  },
+  "go.lintTool": "golangci-lint",
+  "go.formatTool": "goimports",
+  "go.lintOnSave": "workspace",
+  "python.analysis.typeCheckingMode": "basic",
+  "C_Cpp.clang_format_style": "file"
+}

@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "ms-vscode-remote.remote-wsl",
+    "ms-vscode-remote.remote-containers",
+    "ms-vscode-remote.remote-ssh",
+    "eamodio.gitlens",
+    "ms-vscode.cpptools",
+    "ms-python.python",
+    "golang.go",
+    "rust-lang.rust-analyzer",
+    "redhat.vscode-yaml",
+    "vscodevim.vim"
+  ]
+}

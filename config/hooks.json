@@ -1,0 +1,80 @@
+{
+  "version": "1.0.0",
+  "pre_commit": {
+    "enabled": true,
+    "license_headers": true,
+    "format_on_commit": true,
+    "lint_on_commit": true,
+    "secrets_detection": true,
+    "max_file_size_kb": 5000
+  },
+  "commit_msg": {
+    "enabled": true,
+    "style": "conventional",
+    "max_subject_length": 72,
+    "max_body_line_length": 100,
+    "allowed_types": ["feat", "fix", "docs", "style", "refactor", "perf", "test", "build", "ci", "chore", "revert"]
+  },
+  "prepare_commit_msg": {
+    "enabled": true,
+    "branch_prefix_regex": "^(feature|bugfix|hotfix)/([A-Z]+-[0-9]+)",
+    "prefix_format": "[{ticket}] "
+  },
+  "pre_push": {
+    "enabled": true,
+    "test_command": "make test",
+    "protected_branches": ["main", "master", "release/*"],
+    "block_wip_commits": true
+  },
+  "pre_rebase": {
+    "enabled": true,
+    "protected_branches": ["main", "master", "release/*"]
+  },
+  "post_checkout": {
+    "enabled": true,
+    "auto_install": false,
+    "lockfiles": ["package-lock.json", "yarn.lock", "go.sum", "Cargo.lock", "requirements.txt", "poetry.lock"]
+  },
+  "post_merge": {
+    "enabled": true,
+    "auto_install": false
+  },
+  "languages": {
+    "go": {
+      "enabled": true,
+      "formatter": "goimports",
+      "linter": "golangci-lint",
+      "lint_args": ["run", "--fast"],
+      "include_patterns": [".+\\.go$"],
+      "exclude_patterns": ["vendor/", "*.pb.go"]
+    },
+    "cpp": {
+      "enabled": true,
+      "formatter": "clang-format",
+      "linter": "cppcheck",
+      "include_patterns": [".+\\.(c|cpp|h|hpp|cc|cxx)$"],
+      "exclude_patterns": ["build/", "third_party/"]
+    },
+    "python": {
+      "enabled": true,
+      "formatter": "ruff format",
+      "linter": "ruff check",
+      "include_patterns": [".+\\.py$"],
+      "exclude_patterns": [".venv/", "__pycache__/"]
+    },
+    "javascript": {
+      "enabled": true,
+      "formatter": "prettier",
+      "linter": "eslint",
+      "include_patterns": [".+\\.(js|ts|jsx|tsx)$"],
+      "exclude_patterns": ["node_modules/", "dist/"]
+    },
+    "shell": {
+      "enabled": true,
+      "formatter": "shfmt",
+      "linter": "shellcheck",
+      "include_patterns": [".+\\.(sh|bash)$"],
+      "exclude_patterns": []
+    }
+  }
+}

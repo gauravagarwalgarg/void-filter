@@ -45,4 +45,8 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Setup Guide: setup.md
-  - Configuration Reference: config-reference.md
+  - Git Hooks: hooks.md
+  - Shell Enhancements: shell-enhancements.md
+  - Language Support: languages.md
+  - Configuration: config-reference.md
+  - Maintenance: maintenance.md

@@ -1,5 +1,12 @@
 # void-filter 🔍
 
+[![CI](https://github.com/gauravagarwalgarg/void-filter/actions/workflows/ci.yml/badge.svg)](https://github.com/gauravagarwalgarg/void-filter/actions/workflows/ci.yml) [![Docs](https://img.shields.io/badge/docs-live-blue?logo=github)](https://gauravagarwalgarg.github.io/void-filter/) ![Shell](https://img.shields.io/badge/Shell-Bash-green?logo=gnubash&logoColor=white) [![License](https://img.shields.io/github/license/gauravagarwalgarg/void-filter)](https://github.com/gauravagarwalgarg/void-filter/blob/main/LICENSE)
+
+> 📖 **Documentation**: [https://gauravagarwalgarg.github.io/void-filter/](https://gauravagarwalgarg.github.io/void-filter/)
+>
+> 📦 **Repository**: [GitHub](https://github.com/gauravagarwalgarg/void-filter)
+
+
 > Enterprise-grade Git hooks framework for polyglot codebases. Language-agnostic, org-configurable, zero lock-in.
 
 Drop into any repo. Enforces code quality, formatting, commit conventions, license headers, and secrets detection automatically on every commit.
